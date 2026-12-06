@@ -600,3 +600,77 @@ padding:19px}}
 .theme-label { font-size: .77rem; font-weight: 650; color: var(--muted); }
 @media (max-width: 650px) { .theme-control { gap: 5px; } .theme-label { font-size: .7rem; } }
 @media (max-width: 375px) { .theme-label { display: none; } }
+
+
+/* Optional, expandable everyday examples inside each research topic. */
+.learning-area {
+  grid-column: 1 / -1;
+  margin-top: 0;
+  padding-top: 45px;
+}
+.learning-area .eyebrow { margin-bottom: 8px; }
+.learning-heading {
+  font-size: clamp(1.48rem, 2.5vw, 2rem);
+  margin: 0 0 10px;
+}
+.learning-intro {
+  max-width: 830px;
+  color: var(--muted);
+  font-size: .96rem;
+  margin-bottom: 18px;
+}
+.learning-list {
+  display: grid;
+  gap: 11px;
+}
+.learning-panel {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.learning-panel summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+  padding: 17px 21px;
+  cursor: pointer;
+  font-size: .98rem;
+  line-height: 1.5;
+  font-weight: 650;
+  list-style: none;
+}
+.learning-panel summary::-webkit-details-marker { display: none; }
+.learning-panel summary::after {
+  content: '+';
+  flex: 0 0 auto;
+  font-size: 1.45rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--green);
+}
+.learning-panel[open] summary::after { content: '−'; }
+.learning-panel[open] summary { border-bottom: 1px solid var(--line); }
+.learning-panel summary:hover { background: var(--notice); }
+.learning-body { padding: 18px 22px 20px; }
+.learning-body p { max-width: 900px; font-size: .96rem; color: var(--muted); margin: 0 0 14px; }
+.learning-body p:last-child { margin-bottom: 0; }
+.learning-resources {
+  font-size: .79rem;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 14px 0 0;
+  max-width: 1000px;
+}
+.learning-resources a { color: var(--green); }
+@media (max-width: 650px) {
+  .learning-panel summary { padding: 16px; }
+  .learning-body { padding: 17px 16px; }
+  .learning-area { padding-top: 28px; }
+}
+@media print {
+  .learning-panel .learning-body { display: block !important; }
+}
